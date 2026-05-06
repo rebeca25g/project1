@@ -1,0 +1,9 @@
+vendor_id;vendor_name;vendor_category;company_code;country;currency
+V001;Tech Solutions Ltd;IT;RO01;Romania;RON
+V002;Office Supplies Inc;Office Supplies;RO03;Romania;RON
+V003;Logistics Pro;Logistics;DE03;Germany;EUR
+V004;Global Consulting Group;Consulting;UK01;UK;GBP
+V005;Industrial Parts Co;Manufacturing;PL01;Poland;PLN
+V006;Travel Services Europe;Travel;FR01;France;EUR
+V007;CloudNet Systems;IT;NL05;Netherlands;EUR
+V008;Facility Support SRL;Facilities;RO05;Romania;RON
