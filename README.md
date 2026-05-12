@@ -51,17 +51,10 @@ The analysis focuses on identifying inefficiencies in the AP process:
 
 ---
 
-## 💡 Key Insights
-
-* Non-PO invoices show a higher likelihood of being blocked compared to PO invoices → Non-PO invoices (36.6% of total volume) account for a disproportionate share of blocked invoices, suggesting weaker upstream controls compared to PO-backed transactions.
-* Blocked invoices significantly increase overall processing time → 19.7% of all invoices (983 out of 5,000) are currently blocked, directly contributing to the 38.7-day average processing time and driving the 28.3% late payment rate.
-* Late payments are strongly linked to approval delays and blocking events → The Finance department has the longest average approval time at ~7.5 days — 67% longer than Procurement — making it the primary bottleneck in the invoice lifecycle.
-* A small number of vendors contribute disproportionately to late payments → Facility Support SRL and CloudNet Systems are the top two vendors by blocked invoice count, with Facility Support SRL also ranking lowest in invoice volume — indicating a high block-to-volume ratio.
-* Certain blocking reasons (e.g., wrong coding, price mismatch) are recurring process issues → Duplicate invoices are the leading cause of blocking (~350 cases), followed by wrong coding (~240) — together accounting for over 60% of all blocked invoices and pointing to fixable upstream data quality issues.
-
----
-
 ## 📈 Dashboard
+
+<img width="1248" height="701" alt="AP Invoice Analytics - Overview" src="https://github.com/user-attachments/assets/72cc38f4-7805-4fd1-935e-df02f65469c5" />
+<img width="1255" height="704" alt="AP Invoice Analytics - Vendors" src="https://github.com/user-attachments/assets/0a74a91d-f71f-4bba-bf2a-65e9a9e86b1b" />
 
 The Power BI dashboard provides interactive insights into:
 
@@ -71,9 +64,25 @@ The Power BI dashboard provides interactive insights into:
 * Vendor performance analysis
 * PO vs Non-PO comparison
 
-<img width="1248" height="701" alt="Screenshot 2026-05-12 at 14 52 36" src="https://github.com/user-attachments/assets/72cc38f4-7805-4fd1-935e-df02f65469c5" />
-<img width="1255" height="704" alt="Screenshot 2026-05-12 at 14 53 03" src="https://github.com/user-attachments/assets/0a74a91d-f71f-4bba-bf2a-65e9a9e86b1b" />
+---
 
+## 💡 Key Insights
+
+* **Blocking is a significant operational problem:** 19.7% of all invoices (983 out of 5,000) are blocked, directly contributing to a 38.7-day average processing time and a 28.3% late payment rate.
+* **Duplicate invoices are the #1 root cause of blocking:** ~350 cases of duplicate invoices, followed by wrong coding (~240), together account for over 60% of all blocked invoices — both are fixable upstream data quality issues.
+* **Non-PO invoices carry higher risk:** Non-PO invoices represent 36.6% of total volume but account for a disproportionate share of blocked invoices, suggesting weaker controls compared to PO-backed transactions.
+* **Finance is the primary approval bottleneck:** The Finance department averages ~7.5 days for approval — 67% longer than Procurement (~4.5 days) — making it the key delay driver in the invoice lifecycle.
+* **A small group of vendors drives outsized blocking:** Facility Support SRL and CloudNet Systems rank highest in blocked invoice count; Facility Support SRL's block rate is especially notable given its relatively low invoice volume.
+
+---
+
+## 🚀 Business Recommendations
+
+* **Mandate PO-based invoicing** where possible to reduce the 36.6% Non-PO share and improve upstream controls.
+* **Introduce duplicate invoice detection** at point of entry to address the leading cause of blocking (~350 cases).
+* **Review Finance approval workflows** to close the 67% gap with Procurement and reduce the 38.7-day average processing time.
+* **Engage top blocked vendors** (Facility Support SRL, CloudNet Systems) with targeted guidance on invoicing standards to reduce recurring errors.
+* **Standardize invoice data formats** to reduce wrong coding and PO mismatch errors, which together represent the second and third largest blocking categories.
 
 ---
 
@@ -84,35 +93,20 @@ ap-invoice-analysis/
 │
 ├── data/
 │   ├── raw/
-│   ├── cleaned/
+│   └── cleaned/
 │
 ├── python/
-│   ├── data_cleaning.py
+│   └── ap_invoices_data_cleaning.ipynb
 │
 ├── sql/
-│   ├── analysis.sql
+│   └── ap_invoices.sql
 │
 ├── powerbi/
-│   ├── dashboard.pbix
-│
-├── report/
-│   ├── invoice_analysis_report.pdf
+│   └── ap_invoices_dashboard.pbix
 │
 └── assets/
-    ├── dashboard.png
+    └── dashboard.png
 ```
-
----
-
-## 🚀 Business Recommendations
-
-Based on the analysis, the following actions are recommended:
-
-* Increase the use of PO-based invoicing to reduce errors and improve control
-* Improve coding accuracy for Non-PO invoices to reduce blocking rates
-* Streamline approval workflows to minimize processing delays
-* Identify and manage vendors contributing to repeated delays
-* Standardize invoice data formats to improve data quality and automation potential
 
 ---
 
@@ -127,5 +121,3 @@ It showcases skills in:
 * Business insight generation
 * Data visualization
 * Structured problem-solving
-
----
